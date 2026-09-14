@@ -103,3 +103,12 @@ classes yet — that's the very next thing to do when picked back up.
 See `wam-ipe-2026` project (`C:\Users\george.millward\wam-ipe-2026\NOTES.md`) for the
 Hera side: same codebase, same grid, running via Slurm/spack-stack. This local sandbox
 uses the real `IPE_Grid.h5` and state files already pulled from Hera via Globus.
+
+## Docs backed up across machines
+Both this project's docs and `wam-ipe-2026`'s are mirrored to the **`docs` branch** of
+`gmillward/IPE` (the fork, `D:\ipe-local\IPE`, remote `mine`) under `project-docs/`
+(`project-docs/ipe-local/`, `project-docs/wam-ipe-2026/`) — pushed 2026-09-14. Never
+merged into `develop`, never pushed to `origin` (upstream NOAA-SWPC). To pick up on
+another machine: `git clone -b docs https://github.com/gmillward/IPE.git` (or
+`git fetch`+`checkout docs` in an existing clone) and copy `project-docs/*` back out to
+the usual `NOTES.md`/`PLAN.md` locations — this branch is a snapshot, not synced live.
