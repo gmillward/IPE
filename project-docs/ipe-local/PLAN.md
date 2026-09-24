@@ -10,9 +10,11 @@ iterative analysis of the grid and algorithms. Companion to `wam-ipe-2026`.
 ## 2. Phases
 
 ### Phase 0 — Toolchain ✅ (2026-09-04)
-- [x] WSL2 attempted, blocked by Windows local security policy (logon-type restriction,
-      likely managed-machine GPO) — not pursued further for now (George may raise with IT
-      separately).
+- [x] WSL2: on 2026-09-04 it failed to start from a non-interactive tool context (Windows logon-type
+      error 0x80070569), so the MSYS2 route was taken. **Update 2026-09-24: WSL (Ubuntu) now
+      launches fine from scripted tools and George uses it interactively** (it has the SSH
+      key for `bes-r2o-lx`). It remains an option for the local build if wanted — not yet
+      checked whether its Ubuntu has gfortran/HDF5.
 - [x] MSYS2 installed (`C:\msys64`): gfortran 16.2.0, HDF5+Fortran, make, autotools.
 - [x] MS-MPI runtime installed (v10.1.1, matched to MSYS2's `msmpi` package).
 - [x] Smoke test: MPI Fortran program compiles + runs correctly at `-n 1` and `-n 4`.

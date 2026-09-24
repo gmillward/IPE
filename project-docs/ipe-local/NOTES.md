@@ -104,6 +104,17 @@ See `wam-ipe-2026` project (`C:\Users\george.millward\wam-ipe-2026\NOTES.md`) fo
 Hera side: same codebase, same grid, running via Slurm/spack-stack. This local sandbox
 uses the real `IPE_Grid.h5` and state files already pulled from Hera via Globus.
 
+## Data files — locations
+- **This Windows machine:** `D:\wam-ipe-2026\` (`IPE_Grid.h5`, `IPE_State.apex.201303170000.h5`,
+  `IPE.inp`, `wam_input_f107_kp.txt`, coeff `.dat`s, run log) — pulled from Hera via Globus.
+- **Linux box `bes-r2o-lx`:** `/data2/george.millward/wam-ipe-2026/` — copy of the same 18
+  data files (6.4 GB), rsync'd 2026-09-24, sizes verified. (`IPE_src\` partial source not
+  copied — superseded by the full clone.) SSH to `bes-r2o-lx` works with key auth **from
+  WSL only** (Windows OpenSSH has no key there and falls back to a password prompt);
+  WSL can be driven via script files run as `wsl -d Ubuntu -- bash /mnt/c/.../x.sh`
+  (inline quoting through PowerShell gets mangled — use a script file).
+- **Hera (original):** `/scratch3/NCEPDEV/swpc/George.Millward/wam-ipe-2026/run-ipe-march2013/`.
+
 ## Docs backed up across machines
 Both this project's docs and `wam-ipe-2026`'s are mirrored to the **`docs` branch** of
 `gmillward/IPE` (the fork, `D:\ipe-local\IPE`, remote `mine`) under `project-docs/`
